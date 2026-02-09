@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To the love of my life</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { color: #ff4b6e; font-size: 1.8rem; }
+        p { color: #555; font-style: italic; }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn { 
+            background-color: #da042f; 
+            color: white; 
+            width: 80%;
+            animation: redGlow 1.5s infinite; 
+        }
+
+        #noBtn { background-color: #83888b; color: white; width: auto; }
+
+        #mainImage { 
+            width: 180px; 
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            margin-bottom: 10px; 
+        }
+
+        @keyframes redGlow {
+            0% { box-shadow: 0 0 5px #ff0000; }
+            50% { box-shadow: 0 0 20px #ff0000, 0 0 35px #ff4d4d; }
+            100% { box-shadow: 0 0 5px #ff0000; }
+        }
+
+        .heart-balloon {
+            position: fixed;
+            bottom: -50px;
+            font-size: 30px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9999;
+            animation: flyUp 4s linear forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) translateX(calc(-100px + 200px * var(--random-x))) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <img id="mainImage" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2JhNXgzanI1bXVqdm54dGFlOGZwMXV5OWV3Y284MDhjNHMwZm9scCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zl7u48zLVFgLpRwq6f/giphy.gif" alt="Cute Request">
+    <h1 id="question">Alex, cariño ❤️.. will you be my forever Valentine?</h1>
+    <p id="subtext">Don't click no baby!</p>
+    
+    <div class="buttons">
+        <button id="yesBtn" onclick="celebrate()">YES! ❤️</button>
+        <button id="noBtn" onclick="handleDecline()">No</button>
+    </div>
+</div>
+
+<script>
+    let clickCount = 0;
+    const phrases = [
+        "No?",
+        "Amor? think again...",
+        "You're making me sad!",
+        "Baby please :<",
+        "Are you sure sure???", 
+        "My heart is breaking... 💔",
+        "I'm gonna cry for real",
+        "Just click the red button PLEASE!"
+    ];
+
+    // Your custom links
+    const sadImage = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjV1OXZqOWxpd200eXVidHNicGFjOTIwNGdyeWZrbzhqYWxoaHVhayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/8BvDeob89F69frIy1j/giphy.gif";
+    const thinkingImage = "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YjRtajBmdmptODhtcXlsajR1ZTIwdzNsbWJqMjR1NHZ6YW83d29tcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MXUXgMiF3Cn5iWRYpZ/giphy.gif";
+
+    function handleDecline() {
+        const noBtn = document.getElementById('noBtn');
+        const subtext = document.getElementById('subtext');
+        const mainImg = document.getElementById('mainImage');
+
+        let currentText = phrases[Math.min(clickCount, phrases.length - 1)];
+        noBtn.innerHTML = currentText;
+        subtext.innerHTML = "AMORR... how could you?! 😧";
+
+        // Logic to switch images based on the specific text
+        if (currentText === "Are you sure sure???") {
+            mainImg.src = thinkingImage;
+        } else {
+            mainImg.src = sadImage;
+        }
+
+        clickCount++;
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart-balloon';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.setProperty('--random-x', Math.random());
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+    }
+
+    function celebrate() {
+        document.getElementById('container').innerHTML = `
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3N6YjJ5MXI0cGVmMHFrejE5dHNsaHd6bjN1Nmo3MHhjaXo0OHAzZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wKJSRY2OgYx2m6R4oA/giphy.gif">
+            <h1 style="color: #ff4b6e">HECK YEAH! ❤️</h1>
+            <p>TE AMO TANTO MI AMOR ❤️❤️❤️</p>
+        `;
+        setInterval(createHeart, 250);
+    }
+</script>
+
+</body>
+</html>
